@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    jdbc-url: jdbc:postgresql://localhost:5432/erp
+    username: erp_app
+    password: app_pw
+    driver-class-name: org.postgresql.Driver
+
+  flyway:
+    enabled: true
+    url: jdbc:postgresql://localhost:5432/erp
+    user: erp_owner
+    password: owner_pw
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  datasource:
+    queue:
+      jdbc-url: jdbc:postgresql://localhost:5432/erp
+      username: erp_worker
+      password: worker_pw
+
+appdev:
+  user-id: 4bddd5df-66d4-4793-857f-8b28572f2fc5
+
+worker:
+  enabled: true
+  pollDelayMs: 1500
+  reapDelayMs: 300000
