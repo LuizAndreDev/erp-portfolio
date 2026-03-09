@@ -25,7 +25,8 @@ public class RlsDataSource extends DelegatingDataSource {
         if (userId == null) return;
 
         // só aplica em transação ativa para não "vazar" pro pool
-        if (!TransactionSynchronizationManager.isActualTransactionActive()) return;
+        if (!TransactionSynchronizationManager.isActualTransactionActive()
+                && !TransactionSynchronizationManager.isSynchronizationActive()) return;
 
         try (PreparedStatement ps = c.prepareStatement("select set_config('app.user_id', ?, true)")) {
             ps.setString(1, userId.toString());
