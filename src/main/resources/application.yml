@@ -4,6 +4,10 @@ spring:
     username: erp_app
     password: app_pw
     driver-class-name: org.postgresql.Driver
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
 
   flyway:
     enabled: true
@@ -23,9 +27,14 @@ app:
       jdbc-url: jdbc:postgresql://localhost:5432/erp
       username: erp_worker
       password: worker_pw
+  imports:
+    storage-dir: ./data/imports
 
 appdev:
   user-id: 4bddd5df-66d4-4793-857f-8b28572f2fc5
+  email: dev@local
+  seed:
+   enabled: true
 
 worker:
   enabled: true

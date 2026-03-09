@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_layout :: layout(~{::title}, ~{::section})}">
+<title>Editar conta</title>
+
+<section>
+    <div class="card-soft p-4 p-md-5">
+        <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Editar conta</h1>
+                <div class="muted">ID: <span class="mono" th:text="${account.id}"></span></div>
+            </div>
+            <a class="btn btn-light pill" href="/accounts">Voltar</a>
+        </div>
+
+        <hr class="my-4"/>
+
+        <form method="post" th:action="@{|/accounts/${account.id}|}">
+            <label class="form-label fw-semibold">Nome</label>
+            <input class="form-control form-control-lg" name="name" th:value="${account.name}" required>
+
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <a class="btn btn-light pill px-4" href="/accounts">Cancelar</a>
+                <button class="btn btn-primary pill px-4" type="submit">
+                    <i class="bi bi-check2 me-2"></i>Salvar
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+</html>

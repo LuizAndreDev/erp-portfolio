@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_layout :: layout(~{::title}, ~{::section})}">
+<title>Status do Import</title>
+
+<section>
+    <div class="card-soft p-4 p-md-5">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Status do Import</h1>
+                <div class="muted">Job: <span class="mono" th:text="${job.id}"></span></div>
+            </div>
+
+            <div id="pollingSpinner" class="d-none">
+                <span class="spinner-border text-primary" role="status" aria-hidden="true"></span>
+            </div>
+        </div>
+
+        <hr class="my-4"/>
+
+        <div id="job-status"
+             th:attr="hx-get=@{|/import/${job.id}/status|}"
+             hx-trigger="load, every 2s"
+             hx-swap="outerHTML"
+             hx-indicator="#pollingSpinner">
+            Carregando…
+        </div>
+
+        <div class="mt-4">
+            <a class="btn btn-outline-primary pill" href="/import">
+                <i class="bi bi-plus-circle me-2"></i>Novo import
+            </a>
+        </div>
+    </div>
+</section>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="status"
+     id="job-status"
+     th:with="running=${job.status == 'PENDING' or job.status == 'PROCESSING'}"
+     th:attr="
+       hx-get=${running} ? @{|/import/${job.id}/status|} : null,
+       hx-trigger=${running} ? 'every 2s' : null,
+       hx-swap=${running} ? 'outerHTML' : null,
+       hx-indicator=${running} ? '#pollingSpinner' : null
+     ">
+
+    <!-- RUNNING -->
+    <div th:if="${running}"
+         class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+
+        <div class="d-flex align-items-center gap-2">
+      <span class="badge pill px-3 py-2"
+            th:classappend="${job.status == 'PENDING'} ? ' text-bg-secondary' : ' text-bg-warning'">
+        <i class="bi bi-hourglass-split me-1"></i>
+        <span th:text="${job.status}"></span>
+      </span>
+
+            <span class="muted">
+        attempts: <span class="mono" th:text="${job.attempts}"></span>
+      </span>
+        </div>
+
+        <div class="muted" th:if="${job.heartbeatAt != null}">
+            heartbeat: <span class="mono" th:text="${job.heartbeatAt}"></span>
+        </div>
+    </div>
+
+    <!-- TERMINAL -->
+    <div th:unless="${running}"
+         class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+
+        <div class="d-flex align-items-center gap-2">
+      <span class="badge pill px-3 py-2"
+            th:classappend="${job.status == 'COMPLETED'} ? ' text-bg-success' : ' text-bg-danger'">
+        <i class="bi me-1"
+           th:classappend="${job.status == 'COMPLETED'} ? 'bi-check-circle' : 'bi-x-circle'"></i>
+        <span th:text="${job.status}"></span>
+      </span>
+
+            <span class="muted">
+        attempts: <span class="mono" th:text="${job.attempts}"></span>
+      </span>
+        </div>
+
+        <div class="muted" th:if="${job.heartbeatAt != null}">
+            heartbeat: <span class="mono" th:text="${job.heartbeatAt}"></span>
+        </div>
+
+        <div th:if="${job.errorMessage != null}"
+             class="alert alert-danger mt-3 w-100 card-soft">
+            <i class="bi bi-bug me-2"></i>
+            <span th:text="${job.errorMessage}"></span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

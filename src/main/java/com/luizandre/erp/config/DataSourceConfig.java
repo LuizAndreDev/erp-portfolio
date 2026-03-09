@@ -7,6 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.jdbc.datasource.LazyConnectionDataSourceProxy;
 
 import javax.sql.DataSource;
 
@@ -21,9 +22,13 @@ public class DataSourceConfig {
     }
 
     @Bean(name = "tenantDataSource")
-    @Primary // ✅ somente este é primary
+    @Primary
     public DataSource tenantDataSource(@Qualifier("tenantHikari") DataSource ds) {
-        return new RlsDataSource(ds);
+        // 1) aplica RLS quando a conexão REAL for criada
+        DataSource rls = new RlsDataSource(ds);
+
+        // 2) garante que a conexão real só é obtida dentro da transação "ativa"
+        return new LazyConnectionDataSourceProxy(rls);
     }
 
     @Bean(name = "tenantTx")

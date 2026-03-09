@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_layout :: layout(~{::title}, ~{::section})}">
+<title>Contas</title>
+
+<section>
+    <div class="card-soft p-4 p-md-5">
+        <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Contas</h1>
+                <div class="muted">Crie e gerencie suas contas (RLS aplicado por usuário).</div>
+            </div>
+            <a class="btn btn-outline-primary pill" href="/import">
+                <i class="bi bi-upload me-2"></i>Ir para Import
+            </a>
+        </div>
+
+        <hr class="my-4"/>
+
+        <form method="post" action="/accounts" class="row g-2 align-items-end">
+            <div class="col-12 col-md-8">
+                <label class="form-label fw-semibold">Nova conta</label>
+                <input class="form-control form-control-lg" name="name" placeholder="Ex.: Conta principal" required>
+            </div>
+            <div class="col-12 col-md-4 d-grid">
+                <button class="btn btn-primary pill btn-lg" type="submit">
+                    <i class="bi bi-plus-circle me-2"></i>Criar
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-4" th:if="${#lists.isEmpty(accounts)}">
+            <div class="alert alert-warning card-soft mb-0">
+                <i class="bi bi-info-circle me-2"></i>
+                Nenhuma conta cadastrada ainda.
+            </div>
+        </div>
+
+        <div class="table-responsive mt-4" th:unless="${#lists.isEmpty(accounts)}">
+            <table class="table align-middle">
+                <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th class="muted">Criada em</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${accounts}">
+                    <td class="fw-semibold" th:text="${a.name}"></td>
+                    <td class="muted mono" th:text="${a.createdAt}"></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary pill"
+                           th:href="@{|/accounts/${a.id}/edit|}">
+                            <i class="bi bi-pencil me-1"></i>Editar
+                        </a>
+
+                        <form method="post"
+                              th:action="@{|/accounts/${a.id}/delete|}"
+                              style="display:inline"
+                              onsubmit="return confirm('Excluir esta conta? Isso apaga jobs vinculados também.');">
+                            <button class="btn btn-sm btn-outline-danger pill" type="submit">
+                                <i class="bi bi-trash me-1"></i>Excluir
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+</html>
